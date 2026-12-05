@@ -1,9 +1,6 @@
 import Link from "next/link";
 import type { DocSummary } from "@/lib/documents";
-
-function when(iso: string) {
-  return new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
-}
+import LocalTime from "./LocalTime";
 
 export default function DocList({ docs, empty, shared }: { docs: DocSummary[]; empty: string; shared?: boolean }) {
   if (docs.length === 0) return <p className="rounded-xl border border-dashed border-line px-4 py-6 text-neutral-500">{empty}</p>;
@@ -18,7 +15,7 @@ export default function DocList({ docs, empty, shared }: { docs: DocSummary[]; e
                 Shared by {d.ownerName}
               </span>
             )}
-            <span className="shrink-0 text-sm text-neutral-500">{when(d.updatedAt)}</span>
+            <span className="w-28 shrink-0 text-right text-sm text-neutral-500"><LocalTime iso={d.updatedAt} /></span>
           </Link>
         </li>
       ))}

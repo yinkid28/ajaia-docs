@@ -54,6 +54,10 @@ async function createQuery(): Promise<QueryFn> {
     const pool = new Pool({ connectionString: url });
     return async (text, params = []) => (await pool.query(text, params)).rows as Row[];
   }
+  if (process.env.VERCEL) {
+    // Serverless file systems are read-only and short-lived, so a local database can't work there.
+    throw new Error("DATABASE_URL is not set. Connect a Postgres database (e.g. Neon) to this deployment.");
+  }
   const { PGlite } = await import("@electric-sql/pglite");
   const dir = process.env.PGLITE_DIR || "./.data/pglite";
   if (!dir.includes("://")) {
