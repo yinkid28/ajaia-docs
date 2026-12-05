@@ -40,10 +40,10 @@ Shared users can view and edit. Only the owner can share, unshare or delete. A s
 The brief allows simulated users. Choosing an account sets an httpOnly cookie; every request re-checks the user against the database. In a real product this would be replaced by proper auth (e.g. Auth.js), and nothing else in the access logic would need to change.
 
 **5. Autosave instead of a Save button.**
-Edits save after ~800 ms of inactivity. Only one save runs at a time; edits made during a save are sent right after. On failure the content is kept and retried, and the status shows "Couldn't save. Retrying…". Leaving the page with unsaved changes triggers a browser warning and a last-chance save.
+Edits save after about 800 ms of inactivity. Only one save runs at a time; edits made during a save are sent right after. On failure the content is kept and retried, and the status shows "Couldn't save. Retrying...". Leaving the page with unsaved changes triggers a browser warning and a last-chance save.
 
 **6. File import creates a new document.**
-Of the options in the brief, "upload a file and turn it into an editable document" is the most useful in a docs product. Only `.txt` and `.md` (≤1 MB) are accepted, checked on the server, not just in the browser. `.docx` was cut to keep the parsing surface small.
+Of the options in the brief, "upload a file and turn it into an editable document" is the most useful in a docs product. Only `.txt` and `.md` (1 MB or smaller) are accepted, checked on the server, not just in the browser. `.docx` was cut to keep the parsing surface small.
 
 ## What I deliberately left out
 
@@ -55,11 +55,11 @@ Of the options in the brief, "upload a file and turn it into an editable documen
 ## Testing
 
 - `tests/access.test.ts`: the permission rules (owner, shared user, stranger, signed out) and share validation.
-- `tests/documents.test.ts`: the full flow against a real in-memory Postgres: create → others blocked → share → shared user edits → shared user can't re-share or delete → stranger blocked → unshare removes access.
+- `tests/documents.test.ts`: the full flow against a real in-memory Postgres: create the document, check others are blocked, share it, let the shared user edit, check the shared user can't re-share or delete, check a stranger is blocked, then unshare and check access is removed.
 - `tests/upload.test.ts`: file type/size validation and that Markdown structure survives import.
-- Manually and with a browser script: the complete Ada → Bayo → Chidi flow, persistence after reload, upload errors, and the mobile layout.
+- Manually and with a browser script: the complete Ada, Bayo and Chidi flow, persistence after reload, upload errors, and the mobile layout.
 
-## With another 2–4 hours
+## With another 2 to 4 hours
 
 1. Viewer vs editor roles in the share dialog.
 2. Conflict protection: send `updated_at` with each save and warn if someone else saved in between.
